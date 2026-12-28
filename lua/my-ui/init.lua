@@ -58,18 +58,18 @@ function M.setup(opts)
     local group = api.nvim_create_augroup("NaughieMyUi", { clear = true })
     api.nvim_create_autocmd("WinEnter", {
         group = group,
-        callback = function(ev)
+        callback = function()
             -- A new float is already drawn in front. Its first WinEnter fires
             -- before nvim_open_win returns and the window is marked as managed.
-            if vim.w[ev.win].my_ui then
-                rpc.notify("WinEnter", api.nvim_get_current_tabpage(), ev.win)
+            if vim.w.my_ui then
+                rpc.notify("WinEnter", api.nvim_get_current_tabpage(), api.nvim_get_current_win())
             end
         end,
     })
     api.nvim_create_autocmd("WinLeave", {
         group = group,
-        callback = function(ev)
-            rpc.notify("WinLeave", api.nvim_get_current_tabpage(), ev.win, vim.w[ev.win].my_ui == true)
+        callback = function()
+            rpc.notify("WinLeave", api.nvim_get_current_tabpage(), api.nvim_get_current_win(), vim.w.my_ui == true)
         end,
     })
     api.nvim_create_autocmd("WinClosed", {
