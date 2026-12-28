@@ -1,0 +1,11 @@
+[package]
+name = "my-ui"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+glocal-states = { git = "https://github.com/naughie/glocal-states.nvim" }
+nvim-rpc-plugin = "0.3.0"
+tokio = { version = "1", features = ["io-std", "sync"] }
+unicode-width = "0.2"

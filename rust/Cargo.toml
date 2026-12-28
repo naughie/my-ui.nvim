@@ -1,0 +1,11 @@
+[package]
+name = "my-ui-rpc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# Use the same source as the panel owners to share one window stack.
+my-ui = { git = "https://github.com/naughie/my-ui.nvim" }
+nvim-router = "0.3.0"
+tokio = { version = "1", features = ["io-std"] }
